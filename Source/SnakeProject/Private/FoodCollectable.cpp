@@ -33,14 +33,17 @@ void AFoodCollectable::OnCollisionEnter(class UPrimitiveComponent* OverlappedCom
 {
 	if (!OtherActor->ActorHasTag(FName("Bullet")) && (OtherActor != this) && OtherComp)
 	{ 
-		
-		// will destroy after 0.2 seconds to alow the score to increment
-		SetActorEnableCollision(false);
-		CollectableMesh->SetVisibility(false);
-		
-		FTimerHandle DestroyObjectHandler;
 
-		GetWorldTimerManager().SetTimer(DestroyObjectHandler, this, &AFoodCollectable::DestroyFood, 0.2f , true, 0);
+			// will destroy after 0.2 seconds to alow the score to increment
+			SetActorEnableCollision(false);
+			CollectableMesh->SetVisibility(false);
+
+			FTimerHandle DestroyObjectHandler;
+
+			GetWorldTimerManager().SetTimer(DestroyObjectHandler, this, &AFoodCollectable::DestroyFood, 0.2f, true, 0);
+			
+		
+
 
 		/*location change version*/
 		// selects a random position in the level the food will transport based on what values are selected as ranges

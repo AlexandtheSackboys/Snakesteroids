@@ -107,7 +107,7 @@ void AThirdPersonCharacter::LifeHandler()
 		return;
 	}
 
-	//Score++;
+	Score++;
 }
 
 void AThirdPersonCharacter::PlayerDies() 
